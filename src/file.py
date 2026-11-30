@@ -24,7 +24,7 @@ max_depth=10
 n_estimator=10
 
 # Mention the experiments
-
+mlflow.set_experiment('Shirsha-Exp')
 with mlflow.start_run():
     rf=RandomForestClassifier(max_depth=max_depth,n_estimators=n_estimator)
     rf.fit(X_train,y_train)
