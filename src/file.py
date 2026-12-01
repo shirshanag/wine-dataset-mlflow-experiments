@@ -44,5 +44,11 @@ with mlflow.start_run():
     mlflow.log_param('n_estimator',n_estimator) # logging the params
     mlflow.log_artifact('confusion_matrix.png') # logging the confusion matrix 
     mlflow.log_artifact(__file__)
+    # Setting tags
+    mlflow.set_tags({'Author':'Shirsha','project':'wine-dataset-mlflow-exp'})
+
+# Logging the model
+    mlflow.sklearn.log_model(rf,artifact_path="Random Forest model",skops_trusted_types=["sklearn.tree._tree.Tree"]
+)
 
 
